@@ -8,21 +8,26 @@ services:
       - NVIDIA_VISIBLE_DEVICES=all
       - NVIDIA_DRIVER_CAPABILITIES=compute,utility
       - TF_FORCE_GPU_ALLOW_GROWTH=true
-      - JUPYTER_TOKEN=677994e03eec800990a8
-      - JUPYTER_WEBSOCKET_TIMEOUT=360000
-      - WEBSOCKET_PING_TIMEOUT=360000
-      - NotebookApp.websocket_ping_timeout=360000
+      - JUPYTER_TOKEN=677994e03eec800990a8  # kept for reference
     deploy:
       resources:
         reservations:
           cpus: "10.0"  # limit cores number
-          memory: "32g"  # limit RAM consumption
+          memory: "48g"  # limit RAM consumption
           devices:
             - capabilities: [gpu]
     volumes:
-      - ./atienza_advanced_deep_learning:/tf/atienza_advanced_deep_learning:w
+      - ./atienza_advanced_deep_learning:/tf/atienza_advanced_deep_learning:rw
 #      - ./diploma:/tf/diploma:w
-      - ./tf/:/tf/:r
+      - ./tf/:/tf/:rw
+      - ./disser/:/tf/disser:rw
+      - ./disser/data/remote/disser-data:/tf/disser-data:ro
+      - ./disser/data/remote/disser-data-gray:/tf/disser-data-gray:rw
     ports:
       - "8888:8888"  # Share notebook to local network
     shm_size: "4g"  # Allow extend shared memory
+#    command: >
+#      bash -c "jupyter notebook --ip=0.0.0.0 --port=8888 --no-browser
+#      --NotebookApp.token='677994e03eec800990a8'
+#      --NotebookApp.iopub_data_rate_limit=1.0e10
+#      --NotebookApp.iopub_msg_rate_limit=1.0e6"

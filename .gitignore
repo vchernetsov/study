@@ -7,3 +7,7 @@
 .venv/*
 tf/*
 *.ipynb_checkpoints/*
+disser/data/remote/
+.ipynb_checkpoints/
+.jupyter/
+.jupyter_ystore.db

@@ -7,3 +7,5 @@ RUN apt-get -y install htop nvtop
 RUN apt-get -y install python3-graphviz graphviz python3-pydot python3-pydot-ng
 COPY requirements.txt requirements.txt
 RUN pip install -r requirements.txt
+
+RUN apt-get update && apt-get -y install ffmpeg

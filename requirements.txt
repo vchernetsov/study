@@ -15,3 +15,10 @@ scikit-learn
 torch
 torchvision
 matplotlib
+
+opencv-python-headless
+torch
+torchvision
+matplotlib
+scikit-image
+tqdm
